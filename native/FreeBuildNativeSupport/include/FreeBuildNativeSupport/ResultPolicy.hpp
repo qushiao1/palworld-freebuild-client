@@ -1,0 +1,28 @@
+#pragma once
+#include <cstdint>
+
+namespace FreeBuild
+{
+inline constexpr std::uint8_t LackSupport = 25;
+inline constexpr std::uint8_t Success = 60;
+
+[[nodiscard]] constexpr std::uint8_t TranslateInstallResult(std::uint8_t value) noexcept
+{
+    return value == LackSupport ? Success : value;
+}
+
+[[nodiscard]] constexpr std::uintptr_t ClearAuthorityOverlapBoolean(
+    std::uintptr_t value) noexcept
+{
+    return value & ~std::uintptr_t{0xFF};
+}
+
+[[nodiscard]] constexpr std::uintptr_t RaiseZeroConnectivitySupportLevel(
+    std::uintptr_t value) noexcept
+{
+    constexpr auto lowWordMask = static_cast<std::uintptr_t>(0xFFFFFFFFULL);
+    return (value & lowWordMask) == 0
+               ? (value & ~lowWordMask) | std::uintptr_t{1}
+               : value;
+}
+}

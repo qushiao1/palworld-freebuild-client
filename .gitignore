@@ -1,0 +1,9 @@
+.worktrees/
+.superpowers/
+artifacts/
+build-native*/
+*.zip
+safetyhook-oracle-extract/
+.legacy-uninstall-contract/
+legacy-uninstall-contract/
+

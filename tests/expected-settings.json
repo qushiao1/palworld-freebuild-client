@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "steamAppId": 1623730,
+    "steamBuildId": "24181527",
+    "palSchemaVersion": "0.6.0",
+    "ue4ssPackageVersion": "experimental-palworld-5"
+  },
+  "class": "BP_PalGameSetting_C",
+  "settings": {
+    "BuildSimulationVerticalMinLength": {
+      "type": "FloatProperty",
+      "default": 80.0,
+      "value": 0.0
+    },
+    "BuildSimulationFoundationFloatingAllowance": {
+      "type": "FloatProperty",
+      "default": 10.0,
+      "value": 100000.0
+    },
+    "BuildSimulationLeanAngleMax": {
+      "type": "FloatProperty",
+      "default": 30.0,
+      "value": 180.0
+    },
+    "PlayerRecord_BuildingObjectMaxNum": {
+      "type": "IntProperty",
+      "default": 10,
+      "value": 1000000
+    },
+    "BuildingMaxZ": {
+      "type": "FloatProperty",
+      "default": 80000.0,
+      "value": 10000000.0
+    },
+    "BuilderModeInstallableRange": {
+      "type": "FloatProperty",
+      "default": 1000.0,
+      "value": 10000.0
+    }
+  },
+  "collisionScale": {
+    "property": "BuildSimulationFoundationCheckCollisionScale",
+    "type": "MapProperty<EPalBuildObjectInstallStrategy,FVector>",
+    "serializedDefault": 1.5,
+    "value": 0.01,
+    "keys": {
+      "EPalBuildObjectInstallStrategy::Foundation": 4,
+      "EPalBuildObjectInstallStrategy::Stairs": 6
+    }
+  },
+  "runtimeExperiment": {
+    "class": "PalDebugSetting",
+    "objectPath": "/Script/Pal.Default__PalDebugSetting",
+    "property": "bInfiniteBuildObjectSupportAbility",
+    "default": false,
+    "value": true,
+    "clientGateHookPath": "/Script/Pal.PalBuilderComponent:IsEnableBuild",
+    "buildActionHookPath": "/Script/Pal.PalUIBuildingModel:BuildObject",
+    "buildRequestHookPath": "/Script/Pal.PalNetworkPlayerComponent:RequestBuild_ToServer",
+    "warningHookPath": "/Script/Pal.PalUIBuildingModel:GetWarningText",
+    "authorityResultHookPath": "/Script/Pal.PalPlayerState:ReceiveBuildResult_ToRequestClient",
+    "buildCompleteHookPath": "/Script/Pal.PalPlayerRecordData:OnCompleteBuild_ServerInternal",
+    "buildDisposeHookPath": "/Script/Pal.PalMapObject:OnDisposeModel_ServerInternal",
+    "clientGateOverride": {
+      "from": 25,
+      "to": 60
+    },
+    "resultCodes": {
+      "None": 0,
+      "FailLackSupportedLevel": 25,
+      "FailNotConnectToOther": 26,
+      "Success": 60
+    }
+  },
+  "nativeRuntime": {
+    "relativePath": "src/Probe/FreeBuildProbe/Scripts/FreeBuildNative.dll",
+    "size": 542208,
+    "sha256": "3552FAAFB3F38BC58D33E2A4D0181BD0B38C78C9E71DBB5BC3258F965974906D",
+    "machine": "0x8664",
+    "optionalMagic": "0x020B",
+    "exports": [
+      "luaopen_FreeBuildNative"
+    ],
+    "imports": [
+      "BCRYPT.dll",
+      "KERNEL32.dll"
+    ]
+  }
+}

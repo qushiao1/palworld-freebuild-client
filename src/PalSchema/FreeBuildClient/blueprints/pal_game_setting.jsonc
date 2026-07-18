@@ -1,0 +1,27 @@
+{
+  "BP_PalGameSetting_C": {
+    // Remove the minimum vertical separation used by the build preview.
+    "BuildSimulationVerticalMinLength": 0.0,
+
+    // Allow foundations to be previewed far away from supporting terrain.
+    "BuildSimulationFoundationFloatingAllowance": 100000.0,
+
+    // PalSchema updates only these two existing TMap keys and preserves the rest.
+    // A small non-zero vector avoids a degenerate zero-size collision query.
+    "BuildSimulationFoundationCheckCollisionScale": [
+      {
+        "Key": "EPalBuildObjectInstallStrategy::Foundation",
+        "Value": { "X": 0.01, "Y": 0.01, "Z": 0.01 }
+      },
+      {
+        "Key": "EPalBuildObjectInstallStrategy::Stairs",
+        "Value": { "X": 0.01, "Y": 0.01, "Z": 0.01 }
+      }
+    ],
+
+    "BuildSimulationLeanAngleMax": 180.0,
+    "PlayerRecord_BuildingObjectMaxNum": 1000000,
+    "BuildingMaxZ": 10000000.0,
+    "BuilderModeInstallableRange": 10000.0
+  }
+}
