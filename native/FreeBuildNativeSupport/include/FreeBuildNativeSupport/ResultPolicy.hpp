@@ -25,4 +25,14 @@ inline constexpr std::uint8_t Success = 63;
                ? (value & ~lowWordMask) | std::uintptr_t{1}
                : value;
 }
+
+[[nodiscard]] constexpr bool ShouldLogConversionCount(std::uint64_t count) noexcept
+{
+    return count == 1 || count == 10 || count == 100 || count == 1000;
+}
+
+[[nodiscard]] constexpr bool ShouldLogDiagnosticCount(std::uint64_t count) noexcept
+{
+    return count == 1 || count == 10 || count == 100 || count == 1000;
+}
 }
