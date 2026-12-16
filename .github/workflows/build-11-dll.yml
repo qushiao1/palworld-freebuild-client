@@ -1,0 +1,26 @@
+name: Build FreeBuildNative 1.1
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure CMake
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+
+      - name: Build FreeBuildNative.dll
+        run: cmake --build build --config Release --target FreeBuildNative
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreeBuildNative-1.1
+          path: build/**/Release/FreeBuildNative.dll
