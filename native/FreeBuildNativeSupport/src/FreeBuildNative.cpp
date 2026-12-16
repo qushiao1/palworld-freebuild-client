@@ -77,17 +77,17 @@ constexpr std::wstring_view StatusLogName = L"FreeBuildNative.status.log";
 constexpr std::string_view TargetFlushWarning =
     "[FreeBuildNativeSupport] NATIVE_WARNING=TARGET_CACHE_FLUSH_FAILED";
 
-static_assert(FreeBuild::ExpectedFileSize == 161348096);
+static_assert(FreeBuild::ExpectedFileSize == 158141000);
 static_assert(
     FreeBuild::ExpectedSha256 ==
-    "2FF94A03BC777661BE100249B4940242F70661D890C6B8F8ACA4D6DCE79EE5A5");
-static_assert(FreeBuild::CheckerRva == 0x2DE7370);
-static_assert(FreeBuild::BuildObjectCheckRva == 0x2BD327F);
-static_assert(FreeBuild::AuthorityOverlapDecisionRva == 0x3046CF9);
-static_assert(FreeBuild::AuthorityFinalResultRva == 0x30472DD);
-static_assert(FreeBuild::ConnectivitySupportReturnRva == 0x30A2938);
+    "034664F448E5F425A3BC6418E333DFAE04671A861B9DFB699BB87E4BDB3AE1C2");
+static_assert(FreeBuild::CheckerRva == 0x2E8D9C0);
+static_assert(FreeBuild::BuildObjectCheckRva == 0x2C304BF);
+static_assert(FreeBuild::AuthorityOverlapDecisionRva == 0x310F42F);
+static_assert(FreeBuild::AuthorityFinalResultRva == 0x310FC4F);
+static_assert(FreeBuild::ConnectivitySupportReturnRva == 0x3162778);
 
-constexpr std::size_t AuthorityOverlapInstructionSpan = 6;
+constexpr std::size_t AuthorityOverlapInstructionSpan = 7;
 constexpr std::size_t AuthorityFinalResultStackOffset = 0x50;
 
 constinit std::byte moduleAddressAnchor{};
@@ -667,7 +667,7 @@ public:
         }
 
         constexpr std::array<std::uint8_t, AuthorityOverlapInstructionSpan>
-            expectedAuthorityOverlapBytes{0x84, 0xC0, 0x74, 0x41, 0xB0, 0x1C};
+            expectedAuthorityOverlapBytes{0x84, 0xC0, 0x74, 0x03, 0x40, 0xB7, 0x1E};
         const auto& authorityOverlapOriginal =
             authorityOverlapCandidate_->original_bytes();
         if (authorityOverlapOriginal.size() != expectedAuthorityOverlapBytes.size() ||
@@ -680,7 +680,7 @@ public:
         }
 
         constexpr std::array<std::uint8_t, 7> expectedAuthorityFinalResultBytes{
-            0x49, 0x8B, 0x86, 0xA0, 0x00, 0x00, 0x00};
+            0x49, 0x8B, 0x87, 0xA0, 0x00, 0x00, 0x00};
         const auto& authorityFinalResultOriginal =
             authorityFinalResultCandidate_->original_bytes();
         if (authorityFinalResultOriginal.size() !=
