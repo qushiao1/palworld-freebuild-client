@@ -3,8 +3,8 @@
 
 namespace FreeBuild
 {
-inline constexpr std::uint8_t LackSupport = 25;
-inline constexpr std::uint8_t Success = 60;
+inline constexpr std::uint8_t LackSupport = 27;
+inline constexpr std::uint8_t Success = 63;
 
 [[nodiscard]] constexpr std::uint8_t TranslateInstallResult(std::uint8_t value) noexcept
 {
